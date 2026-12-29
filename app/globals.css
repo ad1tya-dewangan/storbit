@@ -136,8 +136,8 @@
     .recharts-responsive-container {
         height: initial !important;
     }
-  html {
-    @apply font-sans;
+    html {
+        @apply font-sans;
     }
 }
 
