@@ -46,7 +46,7 @@ const OTPModal = ({ accountId, email }: { accountId: string; email: string }) =>
 
     const handleResendOTP = async () => {
         // Call api to resend OTP
-        await sendEmailOTP({ email });
+        await sendEmailOTP({ email, accountId });
     };
 
     return (
