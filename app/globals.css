@@ -484,7 +484,7 @@
 }
 
 @utility preview-item-name {
-    @apply subtitle-2! mb-2! line-clamp-1! max-w-[300px]!;
+    @apply subtitle-2! line-clamp-1! max-w-[300px]!;
 }
 
 @utility error-toast {
