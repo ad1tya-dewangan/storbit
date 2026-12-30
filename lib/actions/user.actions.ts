@@ -2,9 +2,10 @@
 
 import { ID, Query } from "node-appwrite";
 import { appwriteConfig } from "../appwrite/config";
-import { createAdminClient } from "../appwrite/index";
+import { createAdminClient, createSessionClient } from "../appwrite/index";
 import { parseStringify } from "../utils";
 import { cookies } from "next/headers";
+import { avatarPlaceholderUrl } from "@/constants";
 
 const getUserByEmail = async (email: String) => {
     const { databases } = await createAdminClient();
@@ -48,7 +49,7 @@ export const createAccount = async ({ fullName, email }: { fullName: string; ema
             {
                 fullName,
                 email,
-                avatar: "/assets/icons/avatar_placeholder.svg",
+                avatar: avatarPlaceholderUrl,
                 accountId,
             },
         );
@@ -77,4 +78,20 @@ export const verifySecret = async ({
     } catch (error) {
         handleError(error, "Failed to verify OTP");
     }
+};
+
+export const getCurrentUser = async () => {
+    const { databases, account } = await createSessionClient();
+
+    const result = await account.get();
+
+    const user = await databases.listDocuments(
+        appwriteConfig.databaseId,
+        appwriteConfig.usersCollectionId,
+        [Query.equal("accountId", result.$id)],
+    );
+
+    if (user.total <= 0) return null;
+
+    return parseStringify(user.documents[0]);
 };
