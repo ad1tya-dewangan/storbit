@@ -6,6 +6,16 @@ declare interface ActionType {
     value: string;
 }
 
+declare type FileDocument = import("node-appwrite").Models.Document & {
+    name: string;
+    url: string;
+    type: FileType;
+    extension: string;
+    size: number;
+    bucketFileId: string;
+    owner: { fullName: string };
+};
+
 declare interface SearchParamProps {
     params?: Promise<SegmentParams>;
     searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
