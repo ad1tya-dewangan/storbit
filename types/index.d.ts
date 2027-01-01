@@ -14,6 +14,7 @@ declare type FileDocument = import("node-appwrite").Models.Document & {
     size: number;
     bucketFileId: string;
     owner: { fullName: string };
+    users: string[];
 };
 
 declare interface SearchParamProps {

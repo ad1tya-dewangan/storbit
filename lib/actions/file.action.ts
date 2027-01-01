@@ -89,7 +89,7 @@ export const renameFile = async ({ fileId, name, extension, path }: RenameFilePr
     const { databases } = await createAdminClient();
     try {
         const newName = `${name}.${extension}`;
-        const updateFile = await databases.updateDocument(
+        const updatedFile = await databases.updateDocument(
             appwriteConfig.databaseId,
             appwriteConfig.filesCollectionId,
             fileId,
@@ -99,8 +99,47 @@ export const renameFile = async ({ fileId, name, extension, path }: RenameFilePr
         );
 
         revalidatePath(path);
-        return parseStringify(updateFile);
+        return parseStringify(updatedFile);
     } catch (error) {
         handleError(error, "Failed to rename the file");
+    }
+};
+
+export const updateFileUsers = async ({ fileId, emails, path }: UpdateFileUsersProps) => {
+    const { databases } = await createAdminClient();
+    try {
+        const updatedFile = await databases.updateDocument(
+            appwriteConfig.databaseId,
+            appwriteConfig.filesCollectionId,
+            fileId,
+            {
+                users: emails,
+            },
+        );
+
+        revalidatePath(path);
+        return parseStringify(updatedFile);
+    } catch (error) {
+        handleError(error, "Failed to update file users");
+    }
+};
+
+export const deleteFile = async ({ fileId, bucketFileId, path }: DeleteFileProps) => {
+    const { databases, storage } = await createAdminClient();
+    try {
+        const deletedFile = await databases.deleteDocument(
+            appwriteConfig.databaseId,
+            appwriteConfig.filesCollectionId,
+            fileId,
+        );
+
+        if (deletedFile) {
+            await storage.deleteFile(appwriteConfig.bucketId, bucketFileId);
+        }
+
+        revalidatePath(path);
+        return parseStringify({ status: "success" });
+    } catch (error) {
+        handleError(error, "Failed to update file users");
     }
 };
