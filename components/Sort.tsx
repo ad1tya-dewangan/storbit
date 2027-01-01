@@ -1,5 +1,45 @@
+"use client";
+
+import {
+    Select,
+    SelectContent,
+    SelectGroup,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
+import { sortTypes } from "@/constants";
+import { usePathname, useRouter } from "next/navigation";
+
 const Sort = () => {
-    return <>Sort</>;
+    const path = usePathname();
+    const router = useRouter();
+
+    const handleSort = (value: string | null) => {
+        if (!value) return;
+        router.push(`${path}?sort=${value}`);
+    };
+
+    return (
+        <Select items={sortTypes} onValueChange={handleSort} defaultValue={sortTypes[0].value}>
+            <SelectTrigger className="sort-select">
+                <SelectValue placeholder={sortTypes[0].value} />
+            </SelectTrigger>
+            <SelectContent className="sort-select-content">
+                <SelectGroup>
+                    {sortTypes.map(sort => (
+                        <SelectItem
+                            key={sort.label}
+                            className="shad-select-item"
+                            value={sort.value}
+                        >
+                            {sort.label}
+                        </SelectItem>
+                    ))}
+                </SelectGroup>
+            </SelectContent>
+        </Select>
+    );
 };
 
 export default Sort;
