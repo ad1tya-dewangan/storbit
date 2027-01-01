@@ -22,9 +22,7 @@ const Dashboard = async () => {
     return (
         <div className="dashboard-container">
             <section>
-                {/* <Chart used={totalSpace.used} /> */}
-                {/* for testing  */}
-                <Chart used={0.7 * 1024 * 1024 * 1024} />
+                <Chart used={totalSpace.used} />
 
                 {/* Uploaded file type summaries */}
                 <ul className="dashboard-summary-list">

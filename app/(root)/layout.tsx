@@ -5,8 +5,12 @@ import { getCurrentUser } from "@/lib/actions/user.actions";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Toaster } from "@/components/ui/toast";
+import { connection } from "next/server";
+
+export const instant = false;
 
 const AuthenticatedLayout = async ({ children }: { children: React.ReactNode }) => {
+    await connection();
     const currentUser = await getCurrentUser();
     if (!currentUser) return redirect("/sign-in");
 

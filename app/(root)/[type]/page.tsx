@@ -2,8 +2,12 @@ import Card from "@/components/Card";
 import Sort from "@/components/Sort";
 import { getFiles } from "@/lib/actions/file.action";
 import { getFileTypesParams } from "@/lib/utils";
+import { connection } from "next/server";
+
+export const instant = false;
 
 const Page = async ({ searchParams, params }: SearchParamProps) => {
+    await connection();
     const type = ((await params)?.type as string) || "";
     const searchText = ((await searchParams)?.query as string) || "";
     const sort = ((await searchParams)?.sort as string) || "";
