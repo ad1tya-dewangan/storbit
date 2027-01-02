@@ -1,7 +1,7 @@
 import Card from "@/components/Card";
 import Sort from "@/components/Sort";
-import { getFiles } from "@/lib/actions/file.action";
-import { getFileTypesParams } from "@/lib/utils";
+import { getFiles, getTotalFileSize } from "@/lib/actions/file.action";
+import { convertFileSize, getFileTypesParams } from "@/lib/utils";
 import { connection } from "next/server";
 
 export const instant = false;
@@ -10,11 +10,14 @@ const Page = async ({ searchParams, params }: SearchParamProps) => {
     await connection();
     const type = ((await params)?.type as string) || "";
     const searchText = ((await searchParams)?.query as string) || "";
-    const sort = ((await searchParams)?.sort as string) || "";
+    const sort = ((await searchParams)?.sort as string) || "$createdAt-desc";
 
     const types = getFileTypesParams(type) as FileType[];
 
-    const files = await getFiles({ types, searchText, sort });
+    const [files, totalSize] = await Promise.all([
+        getFiles({ types, searchText, sort }),
+        getTotalFileSize({ types, searchText }),
+    ]);
 
     return (
         <div className="page-container">
@@ -22,7 +25,7 @@ const Page = async ({ searchParams, params }: SearchParamProps) => {
                 <h1 className="h1 capitalize">{type}</h1>
                 <div className="total-size-section">
                     <p className="body-1">
-                        Total: <span className="h5">0 MB</span>
+                        Total: <span className="h5">{convertFileSize(totalSize)}</span>
                     </p>
                     <div className="sort-container">
                         <p className="body-1 hidden sm:block text-light-200">Sort by:</p>

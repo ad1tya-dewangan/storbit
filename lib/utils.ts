@@ -178,20 +178,28 @@ export const constructDownloadUrl = (bucketFileId: string) => {
 };
 
 // DASHBOARD UTILS
-export const getUsageSummary = (totalSpace: any) => {
+interface UsageSummarySpace {
+    document: { size: number; latestDate: string };
+    image: { size: number; latestDate: string };
+    video: { size: number; latestDate: string };
+    audio: { size: number; latestDate: string };
+    other: { size: number; latestDate: string };
+}
+
+export const getUsageSummary = (totalSpace: UsageSummarySpace) => {
     return [
         {
             title: "Documents",
             size: totalSpace.document.size,
             latestDate: totalSpace.document.latestDate,
-            icon: "/assets/icons/file-document-light.svg",
+            icon: "/assets/icons/file-document-cherry.svg",
             url: "/documents",
         },
         {
             title: "Images",
             size: totalSpace.image.size,
             latestDate: totalSpace.image.latestDate,
-            icon: "/assets/icons/file-image-light.svg",
+            icon: "/assets/icons/file-image-blue.svg",
             url: "/images",
         },
         {

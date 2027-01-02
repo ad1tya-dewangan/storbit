@@ -63,7 +63,7 @@ export const Chart = ({ used = 0 }: { used: number }) => {
                                                 <tspan
                                                     x={viewBox.cx}
                                                     y={(viewBox.cy || 0) + 28}
-                                                    className="fill-white/70"
+                                                    className="fill-black/70"
                                                 >
                                                     Space used
                                                 </tspan>

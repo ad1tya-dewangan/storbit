@@ -82,5 +82,5 @@ export const sortTypes = [
 ];
 
 export const avatarPlaceholderUrl =
-    "https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_1280.png";
+    "https://static.vecteezy.com/system/resources/thumbnails/052/755/981/small/a-man-profile-avatar-icon-with-a-white-background-free-vector.jpg";
 export const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB

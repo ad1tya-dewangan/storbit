@@ -20,6 +20,7 @@ import { navItems } from "@/constants";
 import FileUploader from "@/components/FileUploader";
 import { Button } from "./ui/button";
 import { signOutUser } from "@/lib/actions/user.actions";
+import GithubLink from "@/components/GithubLink";
 
 interface Props {
     $id: string;
@@ -41,6 +42,7 @@ const MobileNavigation = ({ $id: ownerId, accountId, fullName, avatar, email }: 
                 height={52}
                 className="h-auto cursor-pointer"
             />
+            <GithubLink className="flex-1 mt-[18px] ml-65" />
             <Sheet open={open} onOpenChange={setOpen}>
                 <SheetTrigger className="cursor-pointer">
                     <Image src="/assets/icons/menu.svg" alt="search" width={30} height={30} />
@@ -88,18 +90,19 @@ const MobileNavigation = ({ $id: ownerId, accountId, fullName, avatar, email }: 
                                 </Link>
                             ))}
                         </ul>
+                        <Separator className="my-5 bg-light-200/20 mt-8" />
+                        <FileUploader ownerId={ownerId} accountId={accountId} className="mt-4" />
                     </nav>
 
                     <Separator className="my-5 bg-light-200/20" />
                     <div className="flex flex-col justify-between gap-5 pb-5">
-                        <FileUploader ownerId={ownerId} accountId={accountId} />
                         <Button
                             type="submit"
                             className="mobile-sign-out-button"
                             onClick={async () => await signOutUser()}
                         >
                             <Image
-                                src="/assets/icons/logout.svg"
+                                src="/assets/icons/logout-red.svg"
                                 alt="logo"
                                 width={24}
                                 height={24}

@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="760" viewBox="0 0 1360 760" role="img" aria-labelledby="title desc">
+  <title id="title">StorBit dashboard color palette preview</title>
+  <desc id="desc">A dashboard mockup using a cool gray-green background, white cards, slate borders, dark text, and emerald accents.</desc>
+  <rect width="1360" height="760" fill="#F1F5F3"/>
+
+  <!-- Sidebar -->
+  <rect width="244" height="760" fill="#FFFFFF"/>
+  <path d="M243.5 0v760" stroke="#CBD5E1"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <g transform="translate(28 27)">
+      <ellipse cx="22" cy="17" rx="21" ry="10" fill="none" stroke="#16A34A" stroke-width="4" transform="rotate(-20 22 17)"/>
+      <rect x="10" y="8" width="28" height="20" rx="6" fill="#17211B"/>
+      <text x="51" y="24" fill="#17211B" font-size="21" font-weight="750">StorBit</text>
+      <circle cx="111" cy="18" r="4" fill="#16A34A"/>
+    </g>
+    <rect x="14" y="91" width="216" height="48" rx="24" fill="#16A34A"/>
+    <rect x="31" y="106" width="17" height="17" rx="3" fill="#FFFFFF"/>
+    <path d="M39.5 106v17M31 114.5h17" stroke="#16A34A" stroke-width="2"/>
+    <text x="61" y="121" fill="#FFFFFF" font-size="14" font-weight="650">Dashboard</text>
+
+    <g fill="#475569" font-size="14" font-weight="550">
+      <rect x="32" y="169" width="17" height="16" rx="4" fill="#94A3B8"/>
+      <path d="M35 167h8l3 3H35z" fill="#94A3B8"/>
+      <text x="61" y="182">Documents</text>
+      <rect x="32" y="229" width="17" height="16" rx="3" fill="#94A3B8"/>
+      <circle cx="37" cy="234" r="2" fill="#FFFFFF"/>
+      <path d="m34 242 5-5 3 3 3-4 2 6z" fill="#FFFFFF"/>
+      <text x="61" y="242">Images</text>
+      <rect x="32" y="289" width="17" height="14" rx="4" fill="#94A3B8"/>
+      <circle cx="49" cy="296" r="4" fill="#94A3B8"/>
+      <text x="61" y="301">Media</text>
+      <circle cx="40" cy="360" r="9" fill="#94A3B8"/>
+      <path d="M40 351v9h9" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="61" y="365">Others</text>
+    </g>
+    <rect x="14" y="601" width="216" height="98" rx="22" fill="#DCFCE7"/>
+    <ellipse cx="122" cy="650" rx="73" ry="24" fill="none" stroke="#16A34A" stroke-width="5" transform="rotate(-20 122 650)"/>
+    <rect x="85" y="627" width="75" height="48" rx="10" fill="#17211B" transform="rotate(-7 122 651)"/>
+    <rect x="105" y="604" width="31" height="29" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <path d="m111 624 6-10 5 6 4-4 5 8z" fill="#16A34A"/>
+    <rect x="161" y="617" width="33" height="36" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <path d="M168 627h19M168 633h15M168 639h17" stroke="#16A34A" stroke-width="2"/>
+    <rect x="103" y="670" width="30" height="25" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <path d="M112 678v9l9-4.5z" fill="#16A34A"/>
+
+    <rect x="14" y="714" width="216" height="36" rx="18" fill="#DCFCE7"/>
+    <circle cx="36" cy="732" r="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <circle cx="36" cy="728" r="4" fill="#94A3B8"/>
+    <path d="M28 740c1-6 15-6 16 0" fill="#94A3B8"/>
+    <text x="56" y="730" fill="#17211B" font-size="11" font-weight="650">Aditya</text>
+    <text x="56" y="742" fill="#64748B" font-size="9">adityadewangan845@gmail.com</text>
+
+    <!-- Header -->
+    <rect x="270" y="17" width="384" height="44" rx="22" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <circle cx="294" cy="39" r="7" fill="none" stroke="#64748B" stroke-width="1.8"/>
+    <path d="m299 44 5 5" stroke="#64748B" stroke-width="1.8"/>
+    <text x="319" y="43" fill="#64748B" font-size="13">Search files...</text>
+    <rect x="1168" y="17" width="132" height="42" rx="21" fill="#16A34A"/>
+    <path d="M1198 40h17v-9h-17zM1202 32l4-6 4 6M1206 27v9" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+    <text x="1222" y="43" fill="#FFFFFF" font-size="13" font-weight="650">Upload</text>
+    <circle cx="1324" cy="38" r="21" fill="#DCFCE7"/>
+    <path d="M1328 31h-8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h8M1324 35l4 4-4 4M1328 39h-9" fill="none" stroke="#15803D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Main work area -->
+    <rect x="262" y="82" width="1080" height="658" rx="28" fill="#F1F5F3"/>
+    <rect x="262.5" y="82.5" width="1079" height="657" rx="27.5" fill="none" stroke="#CBD5E1"/>
+
+    <!-- Storage summary -->
+    <rect x="360" y="111" width="445" height="158" rx="20" fill="#16A34A"/>
+    <circle cx="464" cy="190" r="56" fill="none" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="9"/>
+    <circle cx="464" cy="190" r="56" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-dasharray="18 340" transform="rotate(-90 464 190)"/>
+    <text x="464" y="194" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="750">5.5%</text>
+    <text x="464" y="215" text-anchor="middle" fill="#FFFFFF" fill-opacity=".9" font-size="11">Space used</text>
+    <text x="585" y="177" fill="#FFFFFF" font-size="17" font-weight="700">Available Storage</text>
+    <text x="585" y="203" fill="#FFFFFF" fill-opacity=".9" font-size="13">112.6 MB / 2 GB</text>
+
+    <!-- Summary cards -->
+    <g>
+      <rect x="360" y="314" width="212" height="124" rx="20" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <circle cx="380" cy="317" r="22" fill="#15803D"/>
+      <path d="M373 311h8l3 3h4v11h-15z" fill="#FFFFFF"/>
+      <text x="545" y="339" text-anchor="end" fill="#17211B" font-size="15" font-weight="700">585.6 KB</text>
+      <text x="466" y="376" text-anchor="middle" fill="#17211B" font-size="14" font-weight="650">Documents</text>
+      <path d="M376 394h180" stroke="#E2E8F0"/>
+      <text x="466" y="419" text-anchor="middle" fill="#64748B" font-size="11">6:25pm, 1 Jan</text>
+
+      <rect x="594" y="314" width="212" height="124" rx="20" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <circle cx="614" cy="317" r="22" fill="#15803D"/>
+      <rect x="605" y="309" width="18" height="15" rx="2" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+      <circle cx="610" cy="314" r="2" fill="#FFFFFF"/>
+      <path d="m606 322 5-5 4 3 3-4 4 6" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+      <text x="779" y="339" text-anchor="end" fill="#17211B" font-size="15" font-weight="700">37.6 MB</text>
+      <text x="700" y="376" text-anchor="middle" fill="#17211B" font-size="14" font-weight="650">Images</text>
+      <path d="M610 394h180" stroke="#E2E8F0"/>
+      <text x="700" y="419" text-anchor="middle" fill="#64748B" font-size="11">6:25pm, 1 Jan</text>
+
+      <rect x="360" y="464" width="212" height="124" rx="20" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <circle cx="380" cy="467" r="22" fill="#17211B"/>
+      <rect x="371" y="461" width="18" height="13" rx="4" fill="#FFFFFF"/>
+      <circle cx="389" cy="467" r="4" fill="#FFFFFF"/>
+      <text x="545" y="489" text-anchor="end" fill="#17211B" font-size="15" font-weight="700">65.9 MB</text>
+      <text x="466" y="526" text-anchor="middle" fill="#17211B" font-size="14" font-weight="650">Media</text>
+      <path d="M376 544h180" stroke="#E2E8F0"/>
+      <text x="466" y="569" text-anchor="middle" fill="#64748B" font-size="11">6:25pm, 1 Jan</text>
+
+      <rect x="594" y="464" width="212" height="124" rx="20" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <circle cx="614" cy="467" r="22" fill="#64748B"/>
+      <path d="M614 458v9l7 4" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="614" cy="467" r="9" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="779" y="489" text-anchor="end" fill="#17211B" font-size="15" font-weight="700">8.5 MB</text>
+      <text x="700" y="526" text-anchor="middle" fill="#17211B" font-size="14" font-weight="650">Others</text>
+      <path d="M610 544h180" stroke="#E2E8F0"/>
+      <text x="700" y="569" text-anchor="middle" fill="#64748B" font-size="11">6:25pm, 1 Jan</text>
+    </g>
+
+    <!-- Recent files panel -->
+    <rect x="836" y="111" width="462" height="507" rx="20" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="862" y="151" fill="#17211B" font-size="19" font-weight="750">Recent files uploaded</text>
+    <g font-size="12" font-weight="650" fill="#17211B">
+      <circle cx="882" cy="193" r="19" fill="#17211B"/>
+      <path d="M867 198h30M870 191h24M873 184h18" stroke="#475569" stroke-width="2"/>
+      <text x="909" y="190">Time-Complexity...</text>
+      <text x="909" y="207" fill="#64748B" font-size="10" font-weight="400">6:26pm, 1 Jan</text>
+      <rect x="1232" y="180" width="40" height="26" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <circle cx="1252" cy="187" r="1.8" fill="#64748B"/><circle cx="1252" cy="193" r="1.8" fill="#64748B"/><circle cx="1252" cy="199" r="1.8" fill="#64748B"/>
+
+      <circle cx="882" cy="250" r="19" fill="#DCFCE7"/>
+      <rect x="872" y="238" width="20" height="24" rx="3" fill="#DC2626"/>
+      <text x="882" y="253" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="750">PDF</text>
+      <text x="909" y="247">Tailwind Guide.pdf</text>
+      <text x="909" y="264" fill="#64748B" font-size="10" font-weight="400">6:26pm, 1 Jan</text>
+      <rect x="1232" y="237" width="40" height="26" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <circle cx="1252" cy="244" r="1.8" fill="#64748B"/><circle cx="1252" cy="250" r="1.8" fill="#64748B"/><circle cx="1252" cy="256" r="1.8" fill="#64748B"/>
+
+      <circle cx="882" cy="307" r="19" fill="#DCFCE7"/>
+      <circle cx="882" cy="307" r="10" fill="#17211B"/>
+      <path d="m879 302 8 5-8 5z" fill="#FFFFFF"/>
+      <text x="909" y="304">silent-katana-forest-samurai-live-...</text>
+      <text x="909" y="321" fill="#64748B" font-size="10" font-weight="400">6:26pm, 1 Jan</text>
+      <rect x="1232" y="294" width="40" height="26" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <circle cx="1252" cy="301" r="1.8" fill="#64748B"/><circle cx="1252" cy="307" r="1.8" fill="#64748B"/><circle cx="1252" cy="313" r="1.8" fill="#64748B"/>
+
+      <circle cx="882" cy="364" r="19" fill="#DCFCE7"/>
+      <rect x="872" y="352" width="20" height="24" rx="3" fill="#DC2626"/>
+      <text x="882" y="367" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="750">PDF</text>
+      <text x="909" y="361">ReactJS Guide.pdf</text>
+      <text x="909" y="378" fill="#64748B" font-size="10" font-weight="400">6:26pm, 1 Jan</text>
+      <rect x="1232" y="351" width="40" height="26" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <circle cx="1252" cy="358" r="1.8" fill="#64748B"/><circle cx="1252" cy="364" r="1.8" fill="#64748B"/><circle cx="1252" cy="370" r="1.8" fill="#64748B"/>
+
+      <circle cx="882" cy="421" r="19" fill="#64715B"/>
+      <path d="M867 428q10-22 30-12v24h-30z" fill="#475569"/>
+      <text x="909" y="418">kaboompics_scandinavian-...</text>
+      <text x="909" y="435" fill="#64748B" font-size="10" font-weight="400">6:25pm, 1 Jan</text>
+      <rect x="1232" y="408" width="40" height="26" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <circle cx="1252" cy="415" r="1.8" fill="#64748B"/><circle cx="1252" cy="421" r="1.8" fill="#64748B"/><circle cx="1252" cy="427" r="1.8" fill="#64748B"/>
+
+      <circle cx="882" cy="478" r="19" fill="#15803D"/>
+      <circle cx="882" cy="478" r="11" fill="#17211B"/>
+      <circle cx="878" cy="474" r="2" fill="#16A34A"/><circle cx="886" cy="480" r="2" fill="#16A34A"/>
+      <text x="909" y="475">kaboompics_sage-green-oversized...</text>
+      <text x="909" y="492" fill="#64748B" font-size="10" font-weight="400">6:25pm, 1 Jan</text>
+      <rect x="1232" y="465" width="40" height="26" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <circle cx="1252" cy="472" r="1.8" fill="#64748B"/><circle cx="1252" cy="478" r="1.8" fill="#64748B"/><circle cx="1252" cy="484" r="1.8" fill="#64748B"/>
+
+      <circle cx="882" cy="535" r="19" fill="#5F584A"/>
+      <path d="M869 525h26v20h-26zM875 522h15" fill="none" stroke="#17211B" stroke-width="2"/>
+      <text x="909" y="532">kaboompics_reading-aesthetic-still...</text>
+      <text x="909" y="549" fill="#64748B" font-size="10" font-weight="400">6:25pm, 1 Jan</text>
+      <rect x="1232" y="522" width="40" height="26" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <circle cx="1252" cy="529" r="1.8" fill="#64748B"/><circle cx="1252" cy="535" r="1.8" fill="#64748B"/><circle cx="1252" cy="541" r="1.8" fill="#64748B"/>
+    </g>
+    <rect x="1289" y="128" width="4" height="470" rx="2" fill="#E2E8F0"/>
+    <rect x="1289" y="128" width="4" height="230" rx="2" fill="#94A3B8"/>
+  </g>
+</svg>

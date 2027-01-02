@@ -54,7 +54,7 @@ const ActionDropdown = ({ file }: { file: FileDocument }) => {
         const actions = {
             rename: () => renameFile({ fileId: file.$id, name, extension: file.extension, path }),
             share: () => updateFileUsers({ fileId: file.$id, emails, path }),
-            delete: () => deleteFile({ fileId: file.$id, bucketFileId: file.bucketFileId, path }),
+            delete: () => deleteFile({ fileId: file.$id, path }),
         };
 
         // Run the function matching action.value (rename/share/delete) and store what it returns
@@ -140,13 +140,13 @@ const ActionDropdown = ({ file }: { file: FileDocument }) => {
                         event.preventDefault();
                         event.stopPropagation();
                     }}
-                    render={<Button variant="outline" />}
+                    render={<Button variant="ghost" size="icon" aria-label="File actions" />}
                 >
-                    <Image src="/assets/icons/dots.svg" alt="dots" width={34} height={34} />
+                    <Image src="/assets/icons/dots.svg" alt="" width={24} height={24} />
                 </DropdownMenuTrigger>
-                <DropdownMenuContent>
+                <DropdownMenuContent className="min-w-46">
                     <DropdownMenuGroup>
-                        <DropdownMenuLabel className="max-w-[200px] truncate">
+                        <DropdownMenuLabel className="max-w-[200px] truncate font-bold text-black text-[14px]">
                             {file.name}
                         </DropdownMenuLabel>
                         <DropdownMenuSeparator />

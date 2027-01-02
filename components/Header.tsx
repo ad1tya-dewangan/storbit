@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import Search from "@/components/Search";
 import FileUploader from "@/components/FileUploader";
+import GithubLink from "@/components/GithubLink";
 import { signOutUser } from "@/lib/actions/user.actions";
 
 const Header = ({ userId, accountId }: { userId: string; accountId: string }) => {
@@ -9,6 +10,7 @@ const Header = ({ userId, accountId }: { userId: string; accountId: string }) =>
         <header className="header">
             <Search />
             <div className="header-wrapper">
+                <GithubLink className="mr-4 " />
                 <FileUploader ownerId={userId} accountId={accountId} />
                 <form
                     action={async () => {
@@ -18,7 +20,7 @@ const Header = ({ userId, accountId }: { userId: string; accountId: string }) =>
                 >
                     <Button type="submit" className="sign-out-button">
                         <Image
-                            src="/assets/icons/logout.svg"
+                            src="/assets/icons/logout-red.svg"
                             alt="logo"
                             width={24}
                             height={24}

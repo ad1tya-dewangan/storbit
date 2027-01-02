@@ -3,12 +3,13 @@
 import { InputFile } from "node-appwrite/file";
 import { createAdminClient, createSessionClient } from "../appwrite";
 import { appwriteConfig } from "../appwrite/config";
-import { ID, Query, type Models } from "node-appwrite";
+import { ID, Query, type Databases, type Models } from "node-appwrite";
 import { constructFileUrl, getFileType, parseStringify } from "../utils";
 import { revalidatePath } from "next/cache";
 import { getCurrentUser } from "./user.actions";
+import { navigation } from "next/cache";
 
-const handleError = (error: unknown, message: string) => {
+const handleError = (error: unknown, message: string): never => {
     console.error(error, message);
     throw error;
 };
@@ -17,6 +18,15 @@ export const uploadFile = async ({ file, ownerId, accountId, path }: UploadFileP
     const { storage, databases } = await createAdminClient();
 
     try {
+        const currentUser = await getCurrentUser();
+        if (
+            !currentUser ||
+            currentUser.$id !== ownerId ||
+            currentUser.accountId !== accountId
+        ) {
+            throw new Error("Unauthorized");
+        }
+
         const inputFile = InputFile.fromBuffer(file, file.name);
 
         const bucketFile = await storage.createFile(
@@ -82,9 +92,53 @@ const createQueries = (
         queries.push(Query.limit(limit));
     }
 
-    const [sortBy, orderBy] = sort.split("-");
+    const [sortBy = "$createdAt", orderBy = "desc"] = sort.split("-");
     queries.push(orderBy === "asc" ? Query.orderAsc(sortBy) : Query.orderDesc(sortBy));
     return queries;
+};
+
+const listAllDocuments = async <T extends Models.Document>(
+    databases: Databases,
+    queries: string[],
+): Promise<T[]> => {
+    const documents: T[] = [];
+    let cursor: string | undefined;
+    let total = 0;
+
+    do {
+        const result = await databases.listDocuments<T>(
+            appwriteConfig.databaseId,
+            appwriteConfig.filesCollectionId,
+            [
+                ...queries,
+                Query.limit(100),
+                ...(cursor ? [Query.cursorAfter(cursor)] : []),
+            ],
+        );
+        documents.push(...result.documents);
+        total = result.total;
+        cursor = result.documents.at(-1)?.$id;
+    } while (cursor && documents.length < total);
+
+    return documents;
+};
+
+const getOwnedFile = async (fileId: string) => {
+    const currentUser = await getCurrentUser();
+    if (!currentUser) throw new Error("User not found");
+
+    const { databases } = await createAdminClient();
+    const result = await databases.listDocuments(
+        appwriteConfig.databaseId,
+        appwriteConfig.filesCollectionId,
+        [
+            Query.equal("$id", [fileId]),
+            Query.equal("owner", [currentUser.$id]),
+            Query.limit(1),
+        ],
+    );
+
+    return result.documents[0] ?? null;
 };
 
 export const getFiles = async ({
@@ -93,6 +147,7 @@ export const getFiles = async ({
     sort = "$createdAt-desc",
     limit,
 }: GetFilesProps) => {
+    await navigation();
     const { databases } = await createAdminClient();
     try {
         const currentUser = await getCurrentUser();
@@ -109,9 +164,34 @@ export const getFiles = async ({
     }
 };
 
+export const getTotalFileSize = async ({
+    types,
+    searchText = "",
+}: Pick<GetFilesProps, "types" | "searchText">): Promise<number> => {
+    await navigation();
+    try {
+        const currentUser = await getCurrentUser();
+        if (!currentUser) throw new Error("User not found");
+
+        const { databases } = await createAdminClient();
+        const documents = await listAllDocuments<Models.Document & { size: number }>(
+            databases,
+            [
+                ...createQueries(currentUser, types, searchText, "$createdAt-asc"),
+                Query.select(["$id", "size"]),
+            ],
+        );
+
+        return documents.reduce((total, file) => total + file.size, 0);
+    } catch (error) {
+        return handleError(error, "Failed to calculate total file size");
+    }
+};
+
 export const renameFile = async ({ fileId, name, extension, path }: RenameFileProps) => {
     const { databases } = await createAdminClient();
     try {
+        if (!(await getOwnedFile(fileId))) throw new Error("Unauthorized");
         const newName = `${name}.${extension}`;
         const updatedFile = await databases.updateDocument(
             appwriteConfig.databaseId,
@@ -132,12 +212,21 @@ export const renameFile = async ({ fileId, name, extension, path }: RenameFilePr
 export const updateFileUsers = async ({ fileId, emails, path }: UpdateFileUsersProps) => {
     const { databases } = await createAdminClient();
     try {
+        if (!(await getOwnedFile(fileId))) throw new Error("Unauthorized");
+
+        const normalizedEmails = [
+            ...new Set(emails.map(email => email.trim().toLowerCase()).filter(Boolean)),
+        ];
+        if (normalizedEmails.some(email => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
+            throw new Error("Invalid email address");
+        }
+
         const updatedFile = await databases.updateDocument(
             appwriteConfig.databaseId,
             appwriteConfig.filesCollectionId,
             fileId,
             {
-                users: emails,
+                users: normalizedEmails,
             },
         );
 
@@ -148,9 +237,12 @@ export const updateFileUsers = async ({ fileId, emails, path }: UpdateFileUsersP
     }
 };
 
-export const deleteFile = async ({ fileId, bucketFileId, path }: DeleteFileProps) => {
+export const deleteFile = async ({ fileId, path }: DeleteFileProps) => {
     const { databases, storage } = await createAdminClient();
     try {
+        const ownedFile = await getOwnedFile(fileId);
+        if (!ownedFile) throw new Error("Unauthorized");
+
         const deletedFile = await databases.deleteDocument(
             appwriteConfig.databaseId,
             appwriteConfig.filesCollectionId,
@@ -158,7 +250,7 @@ export const deleteFile = async ({ fileId, bucketFileId, path }: DeleteFileProps
         );
 
         if (deletedFile) {
-            await storage.deleteFile(appwriteConfig.bucketId, bucketFileId);
+            await storage.deleteFile(appwriteConfig.bucketId, ownedFile.bucketFileId);
         }
 
         revalidatePath(path);
@@ -170,15 +262,24 @@ export const deleteFile = async ({ fileId, bucketFileId, path }: DeleteFileProps
 
 // ============================== TOTAL FILE SPACE USED
 export async function getTotalSpaceUsed() {
+    await navigation();
     try {
         const { databases } = await createSessionClient();
         const currentUser = await getCurrentUser();
         if (!currentUser) throw new Error("User is not authenticated.");
 
-        const files = await databases.listDocuments(
-            appwriteConfig.databaseId,
-            appwriteConfig.filesCollectionId,
-            [Query.equal("owner", [currentUser.$id])],
+        const files = await listAllDocuments<
+            Models.Document & {
+                type: FileType;
+                size: number;
+                $updatedAt: string;
+            }
+        >(
+            databases,
+            [
+                Query.equal("owner", [currentUser.$id]),
+                Query.select(["$id", "type", "size", "$updatedAt"]),
+            ],
         );
 
         const totalSpace = {
@@ -191,7 +292,7 @@ export async function getTotalSpaceUsed() {
             all: 2 * 1024 * 1024 * 1024 /* 2GB available bucket storage */,
         };
 
-        files.documents.forEach(file => {
+        files.forEach(file => {
             const fileType = file.type as FileType;
             totalSpace[fileType].size += file.size;
             totalSpace.used += file.size;

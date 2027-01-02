@@ -17,6 +17,12 @@ const nextConfig: NextConfig = {
                 protocol: "https",
                 hostname: "*.cloud.appwrite.io",
             },
+            {
+                protocol: "https",
+                hostname: "static.vecteezy.com",
+                pathname: "/system/resources/thumbnails/**",
+                search: "",
+            },
         ],
     },
     cacheComponents: true,

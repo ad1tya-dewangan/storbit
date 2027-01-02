@@ -8,8 +8,10 @@ import { Thumbnail } from "@/components/Thumbnail";
 import { Separator } from "@/components/ui/separator";
 import { getFiles, getTotalSpaceUsed } from "@/lib/actions/file.action";
 import { convertFileSize, getUsageSummary } from "@/lib/utils";
+import { connection } from "next/server";
 
 const Dashboard = async () => {
+    await connection();
     // Parallel requests
     const [files, totalSpace] = await Promise.all([
         getFiles({ types: [], limit: 10 }),

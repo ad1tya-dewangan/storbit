@@ -1,3 +1,4 @@
+import GithubLink from "@/components/GithubLink";
 import Image from "next/image";
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
@@ -39,6 +40,10 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
                     />
                 </div>
                 {children}
+                <GithubLink
+                    className="mt-auto mb-2 flex items-center gap-2 sm:mb-4"
+                    showLabel={true}
+                />
             </section>
         </div>
     );

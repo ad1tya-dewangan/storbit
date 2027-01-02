@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Input } from "@/components/ui/input";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { getFiles } from "@/lib/actions/file.action";
 import Thumbnail from "@/components/Thumbnail";
@@ -11,42 +11,58 @@ import { useRouter } from "next/navigation";
 import { useDebounce } from "use-debounce";
 
 const Search = () => {
-    const [query, setQuery] = useState("");
     const searchParams = useSearchParams();
     const searchQuery = searchParams.get("query") || "";
+    const [query, setQuery] = useState(searchQuery);
     const [results, setResults] = useState<FileDocument[]>([]);
     const [open, setOpen] = useState(false);
+    const skipNextSearch = useRef(false);
     const router = useRouter();
     const path = usePathname();
     const [debouncedQuery] = useDebounce(query, 300);
 
     useEffect(() => {
-        const fetchFiles = async () => {
-            if (debouncedQuery.length === 0) {
-                setResults([]);
-                setOpen(false);
-                return router.push(path.replace(searchParams.toString(), ""));
-            }
+        if (query !== debouncedQuery) return;
+        if (skipNextSearch.current) {
+            skipNextSearch.current = false;
+            return;
+        }
 
-            const files = await getFiles({ types: [], searchText: debouncedQuery });
-            setResults(files.documents);
-            setOpen(true);
+        let active = true;
+        const fetchFiles = async () => {
+            if (debouncedQuery.length === 0) return;
+
+            const files = await getFiles({
+                types: [],
+                searchText: debouncedQuery,
+            });
+            if (active) {
+                setResults(files.documents);
+                setOpen(true);
+            }
         };
         fetchFiles();
-    }, [debouncedQuery]);
 
-    useEffect(() => {
-        if (!searchQuery) {
-            setQuery("");
-        }
-    }, [searchQuery]);
+        return () => {
+            active = false;
+        };
+    }, [debouncedQuery, query]);
 
     const handleClickItem = (file: FileDocument) => {
+        skipNextSearch.current = file.name !== query;
+        setQuery(file.name);
         setOpen(false);
         setResults([]);
         router.push(
-            `/${file.type === "video" || file.type === "audio" ? "media" : file.type + "s"}?query=${query}`,
+            `/${file.type === "video" || file.type === "audio" ? "media" : file.type + "s"}?query=${encodeURIComponent(file.name)}`,
         );
+    };
+
+    const clearSearch = () => {
+        setQuery("");
+        setResults([]);
+        setOpen(false);
+        router.replace(path);
     };
 
     return (
@@ -57,8 +73,26 @@ const Search = () => {
                     value={query}
                     placeholder="Search files..."
                     className="search-input"
-                    onChange={e => setQuery(e.target.value)}
+                    onChange={e => {
+                        const nextQuery = e.target.value;
+                        if (nextQuery.length === 0) {
+                            clearSearch();
+                            return;
+                        }
+                        setQuery(nextQuery);
+                    }}
                 />
+
+                {query.length > 0 && (
+                    <button
+                        type="button"
+                        aria-label="Clear search"
+                        onClick={clearSearch}
+                        className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2"
+                    >
+                        <Image src="/assets/icons/close-dark.svg" alt="" width={16} height={16} />
+                    </button>
+                )}
 
                 {open && (
                     <ul className="search-result">

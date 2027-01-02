@@ -25,7 +25,11 @@ const authFormSchema = (formType: FormType) => {
 const AuthForm = ({ type }: { type: FormType }) => {
     const [isLoading, setIsLoading] = useState(false);
     const [errormessage, setErrorMessage] = useState("");
-    const [accountId, setAccountId] = useState("");
+    // Previous approach: keeping only accountId left the old modal mounted after closing it.
+    // const [accountId, setAccountId] = useState("");
+    const [pendingAuth, setPendingAuth] = useState<{ accountId: string; email: string } | null>(
+        null,
+    );
 
     const formSchema = authFormSchema(type);
     const form = useForm<z.infer<typeof formSchema>>({
@@ -37,6 +41,7 @@ const AuthForm = ({ type }: { type: FormType }) => {
     });
 
     const onSubmit = async (values: z.infer<typeof formSchema>) => {
+        setPendingAuth(null);
         setIsLoading(true);
         setErrorMessage("");
         try {
@@ -53,7 +58,8 @@ const AuthForm = ({ type }: { type: FormType }) => {
                 return;
             }
 
-            setAccountId(user.accountId);
+            // Previous approach: setAccountId(user.accountId);
+            setPendingAuth({ accountId: user.accountId, email: values.email });
         } catch {
             setErrorMessage(
                 type === "sign-in"
@@ -152,7 +158,14 @@ const AuthForm = ({ type }: { type: FormType }) => {
                 </div>
             </form>
 
-            {accountId && <OTPModal email={form.getValues("email")} accountId={accountId} />}
+            {/* Previous approach: {accountId && <OTPModal email={form.getValues("email")} accountId={accountId} />} */}
+            {pendingAuth && (
+                <OTPModal
+                    email={pendingAuth.email}
+                    accountId={pendingAuth.accountId}
+                    onClose={() => setPendingAuth(null)}
+                />
+            )}
         </>
     );
 };

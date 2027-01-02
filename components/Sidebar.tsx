@@ -5,6 +5,7 @@ import Image from "next/image";
 import { navItems } from "@/constants";
 import { usePathname } from "next/navigation";
 import { cn } from "cn";
+import GithubLink from "@/components/GithubLink";
 
 interface Props {
     fullName: string;
@@ -23,7 +24,7 @@ const Sidebar = ({ fullName, avatar, email }: Props) => {
                     alt="logo"
                     width={160}
                     height={50}
-                    className="hidden h-auto lg:block"
+                    className="hidden h-auto lg:block ml-4"
                 />
                 <Image
                     src="/assets/icons/logo-brand.svg"
@@ -37,7 +38,11 @@ const Sidebar = ({ fullName, avatar, email }: Props) => {
             <nav className="sidebar-nav">
                 <ul className="flex flex-1 flex-col gap-6">
                     {navItems.map(({ url, name, icon }) => (
-                        <Link key={name} href={url} className="lg:w-full">
+                        <Link
+                            key={name}
+                            href={url}
+                            className="rounded-xl outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-200 lg:w-full lg:rounded-full"
+                        >
                             <li
                                 className={cn(
                                     "sidebar-nav-item",
@@ -62,7 +67,7 @@ const Sidebar = ({ fullName, avatar, email }: Props) => {
             </nav>
 
             <Image
-                src="/assets/images/files-2.png"
+                src="/assets/images/folder-green.png"
                 alt="logo"
                 width={506}
                 height={418}

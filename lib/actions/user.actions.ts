@@ -8,7 +8,7 @@ import { cookies } from "next/headers";
 import { avatarPlaceholderUrl } from "@/constants";
 import { redirect } from "next/navigation";
 
-const getUserByEmail = async (email: String) => {
+const getUserByEmail = async (email: string) => {
     const { databases } = await createAdminClient();
     const result = await databases.listDocuments(
         appwriteConfig.databaseId,
@@ -72,7 +72,7 @@ export const verifySecret = async ({
             path: "/",
             httpOnly: true,
             sameSite: "strict",
-            secure: true,
+            secure: process.env.NODE_ENV === "production",
         });
 
         return parseStringify({ sessionId: session.$id });

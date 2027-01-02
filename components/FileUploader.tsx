@@ -47,11 +47,24 @@ const FileUploader = ({ ownerId, accountId, className }: Props) => {
                         type: "error",
                     });
                 }
-                return uploadFile({ file, ownerId, accountId, path }).then(uploadedFile => {
-                    if (uploadedFile) {
+                return uploadFile({ file, ownerId, accountId, path })
+                    .then(uploadedFile => {
+                        if (uploadedFile) {
+                            setFiles(prevFiles => prevFiles.filter(f => f.name !== file.name));
+                        }
+                    })
+                    .catch(() => {
                         setFiles(prevFiles => prevFiles.filter(f => f.name !== file.name));
-                    }
-                });
+                        toast.add({
+                            description: (
+                                <span className="body-2 text-white">
+                                    <span className="font-semibold">{file.name}</span> failed to
+                                    upload.
+                                </span>
+                            ),
+                            type: "error",
+                        });
+                    });
             });
             await Promise.all(uploadPromises);
         },
